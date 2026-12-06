@@ -1,8 +1,7 @@
 // Offline-Speicher: Die App läuft auch ohne Internet. Bei jeder Änderung an der App die Nummer erhöhen.
-const CACHE = 'emom-v4';
+const CACHE = 'emom-v5';
 const FILES = ['./', 'datenschutz', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
-  'icon-maskable.png', 'apple-touch-icon.png', 'qr.svg', 'fonts/space-grotesk-700.woff2',
-  'sport/langlaufen.png', 'sport/skibergsteigen.png', 'sport/laufen.png'];
+  'icon-maskable.png', 'apple-touch-icon.png', 'qr.svg', 'fonts/space-grotesk-700.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

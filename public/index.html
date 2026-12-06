@@ -203,18 +203,11 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
 
 <section id="v-musk" class="view" role="tabpanel" aria-labelledby="t-musk">
   <div><h1 id="mTitle">Muskeln</h1><p class="sub" id="mSub"></p></div>
-  <div class="seg" id="seg"><button type="button" data-m="emom" aria-pressed="true">EMOM</button><button type="button" data-m="rad" aria-pressed="false">Rad</button><button type="button" data-m="gesamt" aria-pressed="false">Gesamt</button></div>
+  <div class="seg" id="seg"><button type="button" data-m="emom" aria-pressed="true">EMOM</button><button type="button" data-m="rad" aria-pressed="false">Rad</button><button type="button" data-m="gesamt" aria-pressed="false">Gesamt</button><button type="button" data-m="langlauf" aria-pressed="false">Langlaufen</button><button type="button" data-m="ski" aria-pressed="false">Skibergsteigen</button><button type="button" data-m="laufen" aria-pressed="false">Laufen</button></div>
   <div class="legend"><span><i style="background:#D92D20"></i>viel</span><span><i style="background:#F08A24"></i>mehr</span><span><i style="background:#F5C518"></i>wenig</span><span><i style="background:#3B82C4"></i>nicht</span></div>
   <div class="card figs"><figure><svg id="mFront" viewBox="0 0 200 440" role="img" aria-label="Körper von vorne, eingefärbt nach Belastung"></svg><figcaption>Vorne</figcaption></figure><figure><svg id="mBack" viewBox="0 0 200 440" role="img" aria-label="Körper von hinten, eingefärbt nach Belastung"></svg><figcaption>Hinten</figcaption></figure></div>
   <div class="grid2" id="mGroups"></div>
   <div class="card note" id="mNote"></div>
-  <h2 class="seth">Weitere Sportarten</h2>
-  <div class="grid2">
-    <figure class="card"><img src="sport/langlaufen.png" alt="Muskeln beim Langlaufen, von vorne und hinten, eingefärbt nach Belastung" width="390" height="1177" loading="lazy" style="width:100%;height:auto"><figcaption>Langlaufen</figcaption></figure>
-    <figure class="card"><img src="sport/skibergsteigen.png" alt="Muskeln beim Skibergsteigen, von vorne und hinten, eingefärbt nach Belastung" width="390" height="1177" loading="lazy" style="width:100%;height:auto"><figcaption>Skibergsteigen</figcaption></figure>
-    <figure class="card"><img src="sport/laufen.png" alt="Muskeln beim Laufen, von vorne und hinten, eingefärbt nach Belastung" width="390" height="1076" loading="lazy" style="width:100%;height:auto"><figcaption>Laufen</figcaption></figure>
-  </div>
-  <p class="foot">Grobe Einschätzung, je nach Technik und Tempo verschieden.</p>
 </section>
 
 <section id="v-more" class="view" role="tabpanel" aria-labelledby="t-more">
@@ -266,7 +259,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
     <address id="impressum"><b>Impressum</b><br>Stefan Vötter<br>AT-5431 Kuchl, Kellau 198<br><a href="mailto:Stefan@voetter.net">Stefan@voetter.net</a><br><a href="tel:+436642431314">0664 2431314</a><br><a href="https://voetter.info">Voetter.info</a></address>
     <p>Private Trainingsseite, ohne Gewähr. Sie ersetzt keine ärztliche Abklärung und kein Training mit Fachleuten.</p>
     <p id="storeInfo"></p>
-    <p id="verInfo">Version 4 · Stand 6.12.2026</p>
+    <p id="verInfo">Version 5 · Stand 6.12.2026</p>
     <p>Seite erstellt von <a href="https://voetter.info">voestify</a></p>
   </footer>
 </section>
@@ -347,6 +340,27 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
         y: [['Unterer Rücken', 'Hält die Sitzhaltung'], ['Bauch und Rumpf', 'Stabilisiert den Oberkörper'], ['Schultern und Trizeps', 'Stützen am Lenker'], ['Unterarme', 'Griff am Lenker, Bremsen']],
         b: [['Brust', 'keine Belastung'], ['Bizeps', 'keine Belastung'], ['Breiter und mittlerer Rücken', 'keine Belastung']] },
       notes: [['Beispiel einer Fahrt', 'Rund 1 Stunde 23 Minuten, 617 Aktiv-Kalorien, Puls im Schnitt 116: lockeres Ausdauertraining.'], ['Ausgleich', 'Die blauen Bereiche, also Brust, Bizeps und Rücken, trainiert das EMOM.']] },
+    langlauf: { title: 'Muskeln beim Langlaufen', sub: 'Welche Muskeln das Langlaufen beansprucht, klassisch und Skating',
+      c: { d: 'o', ch: 'o', ab: 'o', bi: 'y', fa: 'y', qu: 'r', ca: 'o', mb: 'o', la: 'r', lb: 'o', tr: 'r', gl: 'r', ha: 'o' },
+      groups: { r: [['Vordere Oberschenkel', 'Abdruck und Gleiten'], ['Gesäß', 'Abdruck'], ['Breiter Rücken', 'Stockschub'], ['Trizeps', 'Stockschub']],
+        o: [['Hintere Oberschenkel und Waden', 'Beinabdruck'], ['Hüfte', 'Bein vorbringen, beim Skaten auch seitlich'], ['Bauch und unterer Rücken', 'Stockschub, Körperhaltung'], ['Schultern und Brust', 'Stockeinsatz'], ['Oberer Rücken', 'Stockschub']],
+        y: [['Bizeps', 'Arm vorbringen'], ['Unterarme', 'Griff am Stock']],
+        b: [] },
+      notes: [['Ganzkörper', 'Der Stockschub kommt aus Rücken, Armen und Bauch, der Abdruck aus Beinen und Gesäß. Beim Skaten arbeitet die Hüfte seitlich mehr als in der klassischen Technik.']] },
+    ski: { title: 'Muskeln beim Skibergsteigen', sub: 'Aufstieg mit Fellen und Abfahrt',
+      c: { d: 'y', ch: 'b', ab: 'o', bi: 'b', fa: 'y', qu: 'r', ca: 'o', mb: 'y', la: 'y', lb: 'o', tr: 'y', gl: 'r', ha: 'o' },
+      groups: { r: [['Vordere Oberschenkel', 'Aufstieg und Abfahrt'], ['Gesäß', 'Aufstieg'], ['Hüftbeuger', 'Ski nach vorne schieben']],
+        o: [['Hintere Oberschenkel', 'Aufstieg'], ['Waden', 'Aufstieg'], ['Bauch und unterer Rücken', 'Rucksack, Gleichgewicht']],
+        y: [['Schultern, Trizeps, breiter Rücken', 'Stockeinsatz'], ['Oberer Rücken', 'Rucksack tragen'], ['Unterarme', 'Griff am Stock'], ['Hüfte innen und außen', 'Abfahrt, Halt']],
+        b: [['Brust', 'kaum Belastung'], ['Bizeps', 'kaum Belastung']] },
+      notes: [['Aufstieg und Abfahrt', 'Bergauf arbeiten vor allem Beine, Gesäß und Hüftbeuger, bergab halten die vorderen Oberschenkel. Der Rucksack fordert Rumpf und oberen Rücken.']] },
+    laufen: { title: 'Muskeln beim Laufen', sub: 'Auf der Straße und im Gelände',
+      c: { d: 'y', ch: 'b', ab: 'y', bi: 'b', fa: 'b', qu: 'r', ca: 'r', mb: 'b', la: 'b', lb: 'y', tr: 'b', gl: 'r', ha: 'o' },
+      groups: { r: [['Vordere Oberschenkel', 'Abfedern, bergab'], ['Gesäß', 'Abdruck'], ['Waden', 'Abdruck und Landung']],
+        o: [['Hintere Oberschenkel', 'Bein durchschwingen'], ['Hüftbeuger', 'Knie heben'], ['Hüfte außen', 'hält das Becken stabil']],
+        y: [['Bauch und unterer Rücken', 'Rumpf stabil halten'], ['Schultern', 'Armschwung'], ['Hüfte innen', 'Beinführung']],
+        b: [['Brust', 'kaum Belastung'], ['Arme', 'Bizeps, Trizeps, Unterarme'], ['Breiter und oberer Rücken', 'kaum Belastung']] },
+      notes: [['Bergauf und bergab', 'Bergauf arbeiten Gesäß und Waden mehr, bergab die vorderen Oberschenkel. Der Oberkörper stabilisiert und schwingt mit.']] },
     gesamt: { title: 'Muskeln gesamt', sub: 'EMOM und Radfahren zusammen',
       c: { d: 'o', ch: 'r', ab: 'o', bi: 'r', fa: 'y', qu: 'r', ca: 'o', mb: 'r', la: 'r', lb: 'y', tr: 'r', gl: 'r', ha: 'o' },
       groups: { r: [['Breiter Rücken', 'EMOM'], ['Mittlerer Rücken', 'EMOM'], ['Brust', 'EMOM'], ['Trizeps', 'EMOM'], ['Bizeps', 'EMOM'], ['Vordere Oberschenkel', 'Rad'], ['Gesäß', 'Rad und EMOM']],
@@ -666,6 +680,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
     ['r', 'o', 'y', 'b'].forEach(function (k) {
       h += '<div class="card grp"><h3><i style="background:' + COL[k] + '"></i>' + GT[k] + '</h3>';
       m.groups[k].forEach(function (it) { h += '<div class="it">' + it[0] + '<span>' + it[1] + '</span></div>'; });
+      if (!m.groups[k].length) h += '<div class="it">Keine Gruppe</div>';
       h += '</div>';
     });
     $('mGroups').innerHTML = h;
@@ -754,7 +769,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
   window.addEventListener('appinstalled', function () { ib.hidden = true; });
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
   function offlineInfo() {
-    var v = 'Version 4 · Stand 6.12.2026', el = $('verInfo');
+    var v = 'Version 5 · Stand 6.12.2026', el = $('verInfo');
     el.textContent = v;
     try {
       if (!('caches' in window)) return;
