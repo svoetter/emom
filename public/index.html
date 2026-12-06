@@ -195,7 +195,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
 
 <section id="v-plan" class="view" role="tabpanel" aria-labelledby="t-plan">
   <div><h1>Übungen</h1><p class="sub">Ein Durchgang dauert 6 Minuten: jede Minute eine Übung, der Rest der Minute ist Pause.</p></div>
-  <div class="card"><h2>Was ist EMOM?</h2><p>EMOM steht für „Every Minute On the Minute“. Zu Beginn jeder Minute startest du eine neue Übung mit festen Wiederholungen. Bist du früher fertig, bleibt der Rest der Minute Pause. So ist das Training im Minutentakt getaktet. Hier sind es 6 Übungen in 3 Durchgängen, also 18 Minuten plus Aufwärmen.</p></div>
+  <div class="card"><h2>Was ist EMOM?</h2><p>EMOM steht für „Every Minute On the Minute“. Zu Beginn jeder Minute startest du eine neue Übung mit festen Wiederholungen. Bist du früher fertig, bleibt der Rest der Minute Pause. So ist das Training im Minutentakt getaktet. Hier sind es 6 Übungen in 3 Durchgängen, also 18 Minuten plus Aufwärmen. Der Energieverbrauch liegt bei ca. 450 kcal pro Stunde (Schätzung für 75 kg Körpergewicht).</p></div>
   <div class="key"><span><i class="s"></i>stark trainiert</span><span><i class="m"></i>mittrainiert</span></div>
   <div class="list" id="exList"></div>
   <div class="card"><h2>Aufwärmen · 3 Minuten</h2><ol class="wu" id="wuList"></ol></div>
@@ -260,7 +260,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
     <address id="impressum"><b>Impressum</b><br>Stefan Vötter<br>AT-5431 Kuchl, Kellau 198<br><a href="mailto:Stefan@voetter.net">Stefan@voetter.net</a><br><a href="tel:+436642431314">0664 2431314</a><br><a href="https://voetter.info">Voetter.info</a></address>
     <p>Private Trainingsseite, ohne Gewähr. Sie ersetzt keine ärztliche Abklärung und kein Training mit Fachleuten.</p>
     <p id="storeInfo"></p>
-    <p id="verInfo">Version 6 · Stand 6.12.2026</p>
+    <p id="verInfo">Version 7 · Stand 6.12.2026</p>
     <p>Seite erstellt von <a href="https://voetter.info">voestify</a></p>
   </footer>
 </section>
@@ -370,6 +370,10 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
         b: [['Hüfte innen und außen', 'keine Übung']] },
       notes: [['Beispielwoche', 'EMOM 3-mal je 21 Minuten für die Kraft im Oberkörper, Radfahren 5-mal für Beine und Ausdauer.'], ['Was offen bleibt', 'Die seitlichen Hüftmuskeln und die Beweglichkeit. Alle großen Muskelgruppen sind abgedeckt.']] }
   };
+  /* Grobe Richtwerte für 75 kg Körpergewicht, ca. pro Stunde */
+  var KCAL_H = 450;
+  var KCAL = { emom: 'ca. 450 kcal pro Stunde', rad: 'ca. 560 kcal pro Stunde', gesamt: 'EMOM ca. 450, Radfahren ca. 560 kcal pro Stunde',
+    langlauf: 'ca. 600 kcal pro Stunde', ski: 'ca. 600 kcal pro Stunde', laufen: 'ca. 675 kcal pro Stunde' };
   var COL = { r: '#D92D20', o: '#F08A24', y: '#F5C518', b: '#3B82C4' };
   var GT = { r: 'Viel trainiert', o: 'Mehr trainiert', y: 'Wenig trainiert', b: 'Nicht trainiert' };
 
@@ -685,7 +689,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
       h += '</div>';
     });
     $('mGroups').innerHTML = h;
-    $('mNote').innerHTML = m.notes.map(function (n) { return '<h2>' + n[0] + '</h2><p>' + n[1] + '</p>'; }).join('');
+    $('mNote').innerHTML = m.notes.concat([['Energie', KCAL[key] + ' (Schätzung für 75 kg Körpergewicht)']]).map(function (n) { return '<h2>' + n[0] + '</h2><p>' + n[1] + '</p>'; }).join('');
     [].forEach.call(document.querySelectorAll('#seg button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-m') === key ? 'true' : 'false'); });
   }
   [].forEach.call(document.querySelectorAll('#seg button'), function (b) {
@@ -701,7 +705,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
     $('oTimes').checked = !!cfg.sayTimes;
     $('oBeeps').checked = !!cfg.endBeeps;
     var t = LEAD + (cfg.warmup ? WARM.length * WARM_MS + LEAD : 0) + cfg.rounds * EX.length * EX_MS;
-    $('durInfo').textContent = fmt(t);
+    $('durInfo').textContent = fmt(t) + ' · ca. ' + Math.round(KCAL_H * t / 3600000 / 10) * 10 + ' kcal';
   }
   $('rMinus').addEventListener('click', function () { cfg.rounds = Math.max(1, cfg.rounds - 1); save(); renderSettings(); idleRefresh(); });
   $('rPlus').addEventListener('click', function () { cfg.rounds = Math.min(10, cfg.rounds + 1); save(); renderSettings(); idleRefresh(); });
@@ -770,7 +774,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
   window.addEventListener('appinstalled', function () { ib.hidden = true; });
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
   function offlineInfo() {
-    var v = 'Version 6 · Stand 6.12.2026', el = $('verInfo');
+    var v = 'Version 7 · Stand 6.12.2026', el = $('verInfo');
     el.textContent = v;
     try {
       if (!('caches' in window)) return;
