@@ -260,7 +260,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
     <address id="impressum"><b>Impressum</b><br>Stefan Vötter<br>AT-5431 Kuchl, Kellau 198<br><a href="mailto:Stefan@voetter.net">Stefan@voetter.net</a><br><a href="tel:+436642431314">0664 2431314</a><br><a href="https://voetter.info">Voetter.info</a></address>
     <p>Private Trainingsseite, ohne Gewähr. Sie ersetzt keine ärztliche Abklärung und kein Training mit Fachleuten.</p>
     <p id="storeInfo"></p>
-    <p id="verInfo">Version 7 · Stand 6.12.2026</p>
+    <p id="verInfo">Version 8 · Stand 6.12.2026</p>
     <p>Seite erstellt von <a href="https://voetter.info">voestify</a></p>
   </footer>
 </section>
@@ -500,7 +500,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
     skipBtn.disabled = true;
     resetBtn.disabled = true;
     hintWake.hidden = true;
-    $('durInfo').textContent = fmt(TL.total);
+    $('durInfo').textContent = fmt(TL.total) + ' · ca. ' + Math.round(KCAL_H * TL.total / 3600000 / 10) * 10 + ' kcal';
   }
 
   function show(s, inSeg) {
@@ -774,7 +774,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
   window.addEventListener('appinstalled', function () { ib.hidden = true; });
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
   function offlineInfo() {
-    var v = 'Version 7 · Stand 6.12.2026', el = $('verInfo');
+    var v = 'Version 8 · Stand 6.12.2026', el = $('verInfo');
     el.textContent = v;
     try {
       if (!('caches' in window)) return;
