@@ -195,6 +195,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
 
 <section id="v-plan" class="view" role="tabpanel" aria-labelledby="t-plan">
   <div><h1>Übungen</h1><p class="sub">Ein Durchgang dauert 6 Minuten: jede Minute eine Übung, der Rest der Minute ist Pause.</p></div>
+  <div class="card"><h2>Was ist EMOM?</h2><p>EMOM steht für „Every Minute On the Minute“. Zu Beginn jeder Minute startest du eine neue Übung mit festen Wiederholungen. Bist du früher fertig, bleibt der Rest der Minute Pause. So ist das Training im Minutentakt getaktet. Hier sind es 6 Übungen in 3 Durchgängen, also 18 Minuten plus Aufwärmen.</p></div>
   <div class="key"><span><i class="s"></i>stark trainiert</span><span><i class="m"></i>mittrainiert</span></div>
   <div class="list" id="exList"></div>
   <div class="card"><h2>Aufwärmen · 3 Minuten</h2><ol class="wu" id="wuList"></ol></div>
@@ -259,7 +260,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
     <address id="impressum"><b>Impressum</b><br>Stefan Vötter<br>AT-5431 Kuchl, Kellau 198<br><a href="mailto:Stefan@voetter.net">Stefan@voetter.net</a><br><a href="tel:+436642431314">0664 2431314</a><br><a href="https://voetter.info">Voetter.info</a></address>
     <p>Private Trainingsseite, ohne Gewähr. Sie ersetzt keine ärztliche Abklärung und kein Training mit Fachleuten.</p>
     <p id="storeInfo"></p>
-    <p id="verInfo">Version 5 · Stand 6.12.2026</p>
+    <p id="verInfo">Version 6 · Stand 6.12.2026</p>
     <p>Seite erstellt von <a href="https://voetter.info">voestify</a></p>
   </footer>
 </section>
@@ -769,7 +770,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
   window.addEventListener('appinstalled', function () { ib.hidden = true; });
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
   function offlineInfo() {
-    var v = 'Version 5 · Stand 6.12.2026', el = $('verInfo');
+    var v = 'Version 6 · Stand 6.12.2026', el = $('verInfo');
     el.textContent = v;
     try {
       if (!('caches' in window)) return;
