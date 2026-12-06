@@ -208,6 +208,13 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
   <div class="card figs"><figure><svg id="mFront" viewBox="0 0 200 440" role="img" aria-label="Körper von vorne, eingefärbt nach Belastung"></svg><figcaption>Vorne</figcaption></figure><figure><svg id="mBack" viewBox="0 0 200 440" role="img" aria-label="Körper von hinten, eingefärbt nach Belastung"></svg><figcaption>Hinten</figcaption></figure></div>
   <div class="grid2" id="mGroups"></div>
   <div class="card note" id="mNote"></div>
+  <h2 class="seth">Weitere Sportarten</h2>
+  <div class="grid2">
+    <figure class="card"><img src="sport/langlaufen.png" alt="Muskeln beim Langlaufen, von vorne und hinten, eingefärbt nach Belastung" width="390" height="1177" loading="lazy" style="width:100%;height:auto"><figcaption>Langlaufen</figcaption></figure>
+    <figure class="card"><img src="sport/skibergsteigen.png" alt="Muskeln beim Skibergsteigen, von vorne und hinten, eingefärbt nach Belastung" width="390" height="1177" loading="lazy" style="width:100%;height:auto"><figcaption>Skibergsteigen</figcaption></figure>
+    <figure class="card"><img src="sport/laufen.png" alt="Muskeln beim Laufen, von vorne und hinten, eingefärbt nach Belastung" width="390" height="1076" loading="lazy" style="width:100%;height:auto"><figcaption>Laufen</figcaption></figure>
+  </div>
+  <p class="foot">Grobe Einschätzung, je nach Technik und Tempo verschieden.</p>
 </section>
 
 <section id="v-more" class="view" role="tabpanel" aria-labelledby="t-more">
@@ -259,7 +266,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
     <address id="impressum"><b>Impressum</b><br>Stefan Vötter<br>AT-5431 Kuchl, Kellau 198<br><a href="mailto:Stefan@voetter.net">Stefan@voetter.net</a><br><a href="tel:+436642431314">0664 2431314</a><br><a href="https://voetter.info">Voetter.info</a></address>
     <p>Private Trainingsseite, ohne Gewähr. Sie ersetzt keine ärztliche Abklärung und kein Training mit Fachleuten.</p>
     <p id="storeInfo"></p>
-    <p id="verInfo">Version 3 · Stand 6.12.2026</p>
+    <p id="verInfo">Version 4 · Stand 6.12.2026</p>
     <p>Seite erstellt von <a href="https://voetter.info">voestify</a></p>
   </footer>
 </section>
@@ -747,7 +754,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
   window.addEventListener('appinstalled', function () { ib.hidden = true; });
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
   function offlineInfo() {
-    var v = 'Version 3 · Stand 6.12.2026', el = $('verInfo');
+    var v = 'Version 4 · Stand 6.12.2026', el = $('verInfo');
     el.textContent = v;
     try {
       if (!('caches' in window)) return;
