@@ -27,10 +27,11 @@ und Offline-Betrieb als App.
    damit installierte Apps sich aktualisieren.
 3. Commit und Push auf `main` – Cloudflare stellt automatisch bereit.
 
-## Werte
+## Werte und Datenschutz
 
-Testwerte, Durchgänge, Aufwärmen und Ansagen stellt man direkt in der App ein; sie bleiben im Browser
-des Geräts gespeichert. Die Startwerte stehen in `public/index.html` (`DEF`).
+In der Seite und im Repository stehen keine persönlichen Daten (keine eigenen Testwerte, Strecken oder Messwerte).
+Testwerte, Durchgänge, Aufwärmen und Ansagen stellt jede Person direkt in der App ein; sie bleiben nur im Browser
+des eigenen Geräts gespeichert. Die allgemeinen Startwerte stehen in `public/index.html` (`DEF`, `fallback`).
 
 ## Ablauf des Timers
 
