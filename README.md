@@ -29,9 +29,10 @@ und Offline-Betrieb als App.
 
 ## Werte und Datenschutz
 
-In der Seite und im Repository stehen keine persönlichen Daten (keine eigenen Testwerte, Strecken oder Messwerte).
-Testwerte, Durchgänge, Aufwärmen und Ansagen stellt jede Person direkt in der App ein; sie bleiben nur im Browser
-des eigenen Geräts gespeichert. Die allgemeinen Startwerte stehen in `public/index.html` (`DEF`, `fallback`).
+Die eingetragenen Testwerte und die Zahlen im Bereich „Muskeln“ sind Beispiele ohne persönlichen Bezug
+(keine Namen, Orte oder Strecken). Eigene Testwerte, Durchgänge, Aufwärmen und Ansagen stellt jede Person direkt
+in der App ein; sie bleiben nur im Browser des eigenen Geräts gespeichert. Die Beispielwerte stehen in
+`public/index.html` (`DEF`, `fallback`).
 
 ## Ablauf des Timers
 

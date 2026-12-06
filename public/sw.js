@@ -1,5 +1,5 @@
 // Offline-Speicher: Die App läuft auch ohne Internet. Bei jeder Änderung an der App die Nummer erhöhen.
-const CACHE = 'emom-v2';
+const CACHE = 'emom-v3';
 const FILES = ['./', 'datenschutz', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
   'icon-maskable.png', 'apple-touch-icon.png', 'qr.svg', 'fonts/space-grotesk-700.woff2'];
 

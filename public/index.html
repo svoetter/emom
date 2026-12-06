@@ -198,7 +198,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
   <div class="key"><span><i class="s"></i>stark trainiert</span><span><i class="m"></i>mittrainiert</span></div>
   <div class="list" id="exList"></div>
   <div class="card"><h2>Aufwärmen · 3 Minuten</h2><ol class="wu" id="wuList"></ol></div>
-  <p class="foot">Trag dein Test-Maximum ein. Die Vorgabe ist ein Drittel davon, gerundet.</p>
+  <p class="foot">Eingetragen sind Beispielwerte. Trag dein eigenes Test-Maximum ein, die Vorgabe ist ein Drittel davon, gerundet.</p>
 </section>
 
 <section id="v-musk" class="view" role="tabpanel" aria-labelledby="t-musk">
@@ -227,7 +227,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
   <details class="card" id="hilfe">
     <summary>So funktioniert’s</summary>
     <ol class="steps">
-      <li>Unter „Übungen“ dein Test-Maximum eintragen. Die Vorgabe ist ein Drittel davon.</li>
+      <li>Unter „Übungen“ statt der Beispielwerte dein eigenes Test-Maximum eintragen. Die Vorgabe ist ein Drittel davon.</li>
       <li>Handy gut sichtbar hinlegen, Ton laut stellen und „Start“ drücken.</li>
       <li>Nach 10 Sekunden Vorlauf kommt das Aufwärmen: 6 Übungen zu je 30 Sekunden.</li>
       <li>Dann jede Minute eine Übung. Die nächste Übung wird 5 Sekunden vorher angesagt, die Zeit bei 10, 20 und 30 Sekunden. Der Rest der Minute ist Pause.</li>
@@ -259,7 +259,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
     <address id="impressum"><b>Impressum</b><br>Stefan Vötter<br>AT-5431 Kuchl, Kellau 198<br><a href="mailto:Stefan@voetter.net">Stefan@voetter.net</a><br><a href="tel:+436642431314">0664 2431314</a><br><a href="https://voetter.info">Voetter.info</a></address>
     <p>Private Trainingsseite, ohne Gewähr. Sie ersetzt keine ärztliche Abklärung und kein Training mit Fachleuten.</p>
     <p id="storeInfo"></p>
-    <p id="verInfo">Version 2 · Stand 6.12.2026</p>
+    <p id="verInfo">Version 3 · Stand 6.12.2026</p>
     <p>Seite erstellt von <a href="https://voetter.info">voestify</a></p>
   </footer>
 </section>
@@ -281,22 +281,22 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
   /* ---------- Daten ---------- */
   var FL = '<line x1="6" y1="62" x2="122" y2="62" stroke-width="1.5" stroke="#98A2B3"/>';
   var EX = [
-    { id: 'rudern', name: 'Rudern an den Ringen', cue: 'Körper gespannt, Brust zu den Ringen', fallback: 10,
+    { id: 'rudern', name: 'Rudern an den Ringen', cue: 'Körper gespannt, Brust zu den Ringen', fallback: 14,
       strong: ['Mittlerer Rücken', 'Breiter Rücken'], mid: ['Hintere Schulter', 'Bizeps'],
       fig: '<line x1="92" y1="2" x2="92" y2="12" stroke-width="2"/><circle cx="92" cy="16" r="4" stroke-width="2.5"/><line x1="16" y1="58" x2="84" y2="36"/><line x1="82" y1="36" x2="91" y2="20"/><circle cx="94" cy="33" r="6"/>' + FL },
-    { id: 'liegestuetz', name: 'Liegestütz', cue: 'Brust knapp über den Boden', fallback: 10,
+    { id: 'liegestuetz', name: 'Liegestütz', cue: 'Brust knapp über den Boden', fallback: 4,
       strong: ['Brust', 'Trizeps'], mid: ['Vordere Schulter', 'Rumpf'],
       fig: '<line x1="16" y1="58" x2="86" y2="38"/><line x1="84" y1="39" x2="86" y2="59"/><circle cx="96" cy="34" r="6"/>' + FL },
-    { id: 'klimmzuege', name: 'Klimmzüge', cue: 'Mit Band, Kinn über die Stange', fallback: 4,
+    { id: 'klimmzuege', name: 'Klimmzüge', cue: 'Mit Band, Kinn über die Stange', fallback: 3,
       strong: ['Breiter Rücken', 'Bizeps'], mid: ['Mittlerer Rücken', 'Untere Schulter'],
       fig: '<line x1="34" y1="6" x2="94" y2="6" stroke="#98A2B3"/><line x1="64" y1="26" x2="50" y2="7"/><line x1="64" y1="26" x2="78" y2="7"/><circle cx="64" cy="17" r="6"/><line x1="64" y1="25" x2="64" y2="46"/><line x1="64" y1="46" x2="58" y2="61"/><line x1="64" y1="46" x2="70" y2="61"/>' },
-    { id: 'plank', name: 'Plank mit Liegestütz', cue: 'Vom Unterarm in den Stütz und zurück', fallback: 8,
+    { id: 'plank', name: 'Plank mit Liegestütz', cue: 'Vom Unterarm in den Stütz und zurück', fallback: 6,
       strong: ['Bauch', 'Brust'], mid: ['Trizeps', 'Schultern'],
       fig: '<line x1="16" y1="58" x2="84" y2="44"/><line x1="82" y1="45" x2="82" y2="59"/><line x1="82" y1="59" x2="100" y2="59"/><circle cx="94" cy="40" r="6"/>' + FL },
-    { id: 'becken', name: 'Beckenheben', cue: 'Hüfte hoch, oben kurz halten', fallback: 15,
+    { id: 'becken', name: 'Beckenheben', cue: 'Hüfte hoch, oben kurz halten', fallback: 5,
       strong: ['Gesäß', 'Hintere Oberschenkel'], mid: ['Unterer Rücken'],
       fig: '<circle cx="20" cy="53" r="6"/><line x1="29" y1="54" x2="64" y2="34"/><line x1="64" y1="34" x2="88" y2="36"/><line x1="88" y1="36" x2="94" y2="59"/><line x1="30" y1="58" x2="54" y2="59"/>' + FL },
-    { id: 'dips', name: 'Dips mit Fußhilfe', cue: 'Am Dip-Barren, Füße stützen am Boden mit', fallback: 6,
+    { id: 'dips', name: 'Dips mit Fußhilfe', cue: 'Am Dip-Barren, Füße stützen am Boden mit', fallback: 5,
       strong: ['Trizeps', 'Brust'], mid: ['Vordere Schulter'],
       fig: '<line x1="28" y1="31" x2="100" y2="31" stroke="#98A2B3"/><line x1="34" y1="31" x2="34" y2="61" stroke="#98A2B3"/><line x1="94" y1="31" x2="94" y2="61" stroke="#98A2B3"/><circle cx="66" cy="9" r="6"/><line x1="66" y1="17" x2="66" y2="41"/><line x1="66" y1="20" x2="55" y2="23"/><line x1="55" y1="23" x2="60" y2="30"/><line x1="66" y1="41" x2="76" y2="52"/><line x1="76" y1="52" x2="62" y2="60"/>' + FL }
   ];
@@ -339,14 +339,14 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
         o: [['Waden', 'Kraft auf das Pedal'], ['Hintere Oberschenkel', 'Unterer Teil der Kurbelumdrehung'], ['Hüftbeuger', 'Heben das Bein wieder an']],
         y: [['Unterer Rücken', 'Hält die Sitzhaltung'], ['Bauch und Rumpf', 'Stabilisiert den Oberkörper'], ['Schultern und Trizeps', 'Stützen am Lenker'], ['Unterarme', 'Griff am Lenker, Bremsen']],
         b: [['Brust', 'keine Belastung'], ['Bizeps', 'keine Belastung'], ['Breiter und mittlerer Rücken', 'keine Belastung']] },
-      notes: [['Ausgleich', 'Die blauen Bereiche, also Brust, Bizeps und Rücken, trainiert das EMOM.']] },
+      notes: [['Beispiel einer Fahrt', 'Rund 1 Stunde 23 Minuten, 617 Aktiv-Kalorien, Puls im Schnitt 116: lockeres Ausdauertraining.'], ['Ausgleich', 'Die blauen Bereiche, also Brust, Bizeps und Rücken, trainiert das EMOM.']] },
     gesamt: { title: 'Muskeln gesamt', sub: 'EMOM und Radfahren zusammen',
       c: { d: 'o', ch: 'r', ab: 'o', bi: 'r', fa: 'y', qu: 'r', ca: 'o', mb: 'r', la: 'r', lb: 'y', tr: 'r', gl: 'r', ha: 'o' },
       groups: { r: [['Breiter Rücken', 'EMOM'], ['Mittlerer Rücken', 'EMOM'], ['Brust', 'EMOM'], ['Trizeps', 'EMOM'], ['Bizeps', 'EMOM'], ['Vordere Oberschenkel', 'Rad'], ['Gesäß', 'Rad und EMOM']],
         o: [['Schultern', 'EMOM'], ['Bauch und Rumpf', 'EMOM'], ['Waden', 'Rad'], ['Hintere Oberschenkel', 'Rad'], ['Hüftbeuger', 'Rad']],
         y: [['Unterer Rücken', 'beides'], ['Unterarme', 'beides']],
         b: [['Hüfte innen und außen', 'keine Übung']] },
-      notes: [['Zusammen', 'Das EMOM bringt Kraft für den Oberkörper, das Radfahren für Beine und Ausdauer.'], ['Was offen bleibt', 'Die seitlichen Hüftmuskeln und die Beweglichkeit. Alle großen Muskelgruppen sind abgedeckt.']] }
+      notes: [['Beispielwoche', 'EMOM 3-mal je 21 Minuten für die Kraft im Oberkörper, Radfahren 5-mal für Beine und Ausdauer.'], ['Was offen bleibt', 'Die seitlichen Hüftmuskeln und die Beweglichkeit. Alle großen Muskelgruppen sind abgedeckt.']] }
   };
   var COL = { r: '#D92D20', o: '#F08A24', y: '#F5C518', b: '#3B82C4' };
   var GT = { r: 'Viel trainiert', o: 'Mehr trainiert', y: 'Wenig trainiert', b: 'Nicht trainiert' };
@@ -354,7 +354,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
   /* ---------- Einstellungen speichern ---------- */
   var KEY = 'emom-training-v1';
   var DEF = { rounds: 3, warmup: true, sayTimes: true, endBeeps: true,
-    max: { rudern: null, liegestuetz: null, klimmzuege: null, plank: null, becken: null, dips: null } };
+    max: { rudern: 42, liegestuetz: 12, klimmzuege: 9, plank: 18, becken: 15, dips: null } };
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function load() {
     var c = clone(DEF);
@@ -688,7 +688,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
   $('testBtn').addEventListener('click', function () {
     initAudio();
     beep(1175, 0.25);
-    $('voiceInfo').hidden = say('So klingt die Ansage. Rudern an den Ringen, 10 Wiederholungen.');
+    $('voiceInfo').hidden = say('So klingt die Ansage. Rudern an den Ringen, 14 Wiederholungen.');
   });
   var armed = null;
   $('resetAllBtn').addEventListener('click', function () {
@@ -747,7 +747,7 @@ details.card summary{cursor:pointer;padding:14px 0;font:700 17px/1.2 var(--displ
   window.addEventListener('appinstalled', function () { ib.hidden = true; });
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
   function offlineInfo() {
-    var v = 'Version 2 · Stand 6.12.2026', el = $('verInfo');
+    var v = 'Version 3 · Stand 6.12.2026', el = $('verInfo');
     el.textContent = v;
     try {
       if (!('caches' in window)) return;
