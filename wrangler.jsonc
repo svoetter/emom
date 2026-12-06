@@ -1,0 +1,9 @@
+// Cloudflare-Worker „emom“ (https://emom.voetter.work): liefert nur die Dateien aus public/ aus.
+// Diese Datei ist maßgeblich. Domains hier eintragen, nicht im Dashboard –
+// sonst werden sie bei der nächsten automatischen Bereitstellung überschrieben.
+{
+  "name": "emom",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "emom.voetter.work", "custom_domain": true }]
+}
